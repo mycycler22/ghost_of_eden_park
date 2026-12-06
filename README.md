@@ -4,7 +4,7 @@
 
 **Screenshot of Application**
 
-
+![Application screenshot](screenshot.png)
 
 
 ## Project Overview
