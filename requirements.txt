@@ -15,3 +15,4 @@ scipy
 IPython
 streamlit
 joblib
+pathlib
