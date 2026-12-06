@@ -53,7 +53,7 @@ Consists of datasets collected from the rugbypy database
 - `requirements.txt` - contains app-only dependencies to run on Streamlit Community Cloud
 
 ## Repository Structure
-
+```
 ├── app/
 │   ├── app.py                  
 │   ├── match_sim.py            
@@ -80,7 +80,7 @@ Consists of datasets collected from the rugbypy database
 ├── requirements.txt            
 └── README.md
 
-
+```
 
 
 
