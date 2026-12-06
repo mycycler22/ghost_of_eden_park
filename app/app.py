@@ -31,7 +31,8 @@ st.caption('Pick a matchup and a venue. The model returns the win probability an
 c1, c2, c3 = st.columns(3)
 home = c1.selectbox('Home team', home_options)
 away = c2.selectbox('Away team', sorted(t for t in b['elo'] if t != home))
-venue = c3.selectbox('Venue', venue_options)
+home_venues = b.get('home_venues', {}).get(home, venue_options)
+venue = c3.selectbox('Venue', home_venues if home_venues else venue_options)
 
 defaults = default_features(b, home, away)
 overrides = {}
