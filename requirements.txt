@@ -13,3 +13,4 @@ polars
 dataframe_image
 scipy
 IPython
+streamlit
