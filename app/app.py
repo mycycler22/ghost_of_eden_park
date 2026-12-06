@@ -25,8 +25,6 @@ home_options = list(b['home_enc'].classes_)
 venue_options = list(b['venue_enc'].classes_)
 
 st.title('Test Rugby Match Simulator')
-st.caption('Pick a matchup and a venue. The model returns the win probability and how much the '
-           'venue and home-team effects contribute to it.')
 
 c1, c2, c3 = st.columns(3)
 home = c1.selectbox('Home team', home_options)
@@ -35,12 +33,18 @@ home_venues = b.get('home_venues', {}).get(home, venue_options)
 venue = c3.selectbox('Venue', home_venues if home_venues else venue_options)
 
 defaults = default_features(b, home, away)
-overrides = {}
-with st.expander('Match-stat differentials (defaults come from each team\'s average; edit to override)'):
-    cols = st.columns(3)
+
+
+st.subheader('Match-stat Differentials')
+st.caption("Home stat - away stat. Default values comes from team averages")
+with st.form(key=f'diffs|{home}|{away}'):
+    cols=st.columns(3)
+    overrides = {}
     for i, (name, val) in enumerate(defaults.items()):
         overrides[name] = cols[i % 3].number_input(
-            name, value=float(val), step=0.01, format='%.2f', key=f'{name}|{home}|{away}')
+            name, value=float(round(val, 3)), step=0.01, format='%.2f', key=f'{name}|{home}|{away}')
+    st.form_submit_button('Run Simulation', type='primary')
+
 
 r = simulate_match(b, home, away, venue, overrides)
 
@@ -65,11 +69,3 @@ if r['venue_matches_in_training'] < 3:
 st.write('**Inputs used**')
 st.dataframe(pd.DataFrame({'differential': list(overrides), 'value': [round(v, 3) for v in overrides.values()]}),
              hide_index=True)
-
-with st.expander('How to read this'):
-    st.markdown(
-        '- The venue and home-team effects are penalized (shrunken) coefficients from a GAM, on the log-odds scale.\n'
-        '- The "swing" converts an effect to percentage points for this exact matchup, so the same venue shows a '
-        'different swing for a lopsided game than for an even one.\n'
-        '- The interval is conditional on the smoothing penalty and ignores shrinkage bias, so it understates the '
-        'true uncertainty.')
