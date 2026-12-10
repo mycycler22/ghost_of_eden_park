@@ -49,14 +49,13 @@ with st.form(key=f'diffs|{home}|{away}'):
 r = simulate_match(b, home, away, venue, overrides)
 
 st.subheader(f'{home} vs {away} at {venue}')
-m1, m2, m3, m4 = st.columns(4)
+m1, m2, m3 = st.columns(3)
 m1.metric(f'{home} win probability', f"{r['home_win_prob']:.1%}")
 m2.metric('Venue effect (log-odds)', f"{r['venue_effect_logodds']:+.3f}",
           help='The venue term of the model for this match. 0 = an average venue.')
 m3.metric('Venue swing', f"{r['venue_swing_pp']:+.2f} pts",
           help='Change in the home win probability caused by the venue, versus an average venue.')
-m4.metric('Home-team effect (log-odds)', f"{r['home_team_effect_logodds']:+.3f}",
-          delta=f"{r['home_team_swing_pp']:+.2f} pts", delta_color='off')
+
 
 lo, hi = r['venue_ci']
 st.write(f"**Venue effect:** {r['venue_effect_logodds']:+.3f} log-odds "
