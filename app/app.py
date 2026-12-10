@@ -4,6 +4,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 import streamlit as st
+from scipy.special import expit, logit
 
 # app.py, match_sim.py and sim_bundle.joblib all live in this folder
 SIM_DIR = Path(__file__).resolve().parent
@@ -50,17 +51,23 @@ r = simulate_match(b, home, away, venue, overrides)
 
 st.subheader(f'{home} vs {away} at {venue}')
 m1, m2, m3 = st.columns(3)
-m1.metric(f'{home} win probability', f"{r['home_win_prob']:.1%}")
-m2.metric('Venue effect (log-odds)', f"{r['venue_effect_logodds']:+.3f}",
-          help='The venue term of the model for this match. 0 = an average venue.')
-m3.metric('Venue swing', f"{r['venue_swing_pp']:+.2f} pts",
-          help='Change in the home win probability caused by the venue, versus an average venue.')
-
-
+p = r['home_win_prob']
+eta_avg = logit(p) - r['venue_effect_logodds']        # log-odds of this match at an average venue
+p_avg = expit(eta_avg)
 lo, hi = r['venue_ci']
-st.write(f"**Venue effect:** {r['venue_effect_logodds']:+.3f} log-odds "
-         f"(95% interval {lo:+.3f} to {hi:+.3f}), ranked {r['venue_rank']} of {r['n_venues']} venues, "
+swing_lo, swing_hi = 100 * (expit(eta_avg + lo) - p_avg), 100 * (expit(eta_avg + hi) - p_avg)
+
+m1, m2, m3 = st.columns(3)
+m1.metric(f'{home} win probability', f"{p:.1%}")
+m2.metric('At an average venue', f"{p_avg:.1%}",
+          help='The same matchup played at a venue with an average effect.')
+m3.metric('Venue swing', f"{r['venue_swing_pp']:+.2f} pts",
+          help='Change in the home win probability caused by this venue, versus an average venue.')
+
+st.write(f"**Venue swing:** {r['venue_swing_pp']:+.2f} percentage points "
+         f"(95% interval {swing_lo:+.2f} to {swing_hi:+.2f}), ranked {r['venue_rank']} of {r['n_venues']} venues, "
          f"based on {r['venue_matches_in_training']} training matches.")
+
 if r['venue_matches_in_training'] < 3:
     st.warning('Fewer than 3 training matches at this venue. Its effect is shrunk heavily toward the '
                'average, so read it as little more than "no evidence of an effect".')
