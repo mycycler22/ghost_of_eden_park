@@ -37,9 +37,11 @@ Consists of datasets collected from the rugbypy database
 
 ## 3. Tables and Plots `/tables_and_plots`
 
+- `calibration.png` - a calibration plot that compares model predictions to its observed values
+- `gam_glmm_fold_comp.png` - table that compares each model's performance in each fold using accuracy, log loss, and AUC
 - `gam_summary.png` - shows the significance as well as the linear/non-linear terms in the model
 - `missing_data.png` - a screenshot showing the amount of missing data in the dataset; used in presentation
-- `model_comparison.png` - table that compares the models tested using accuracy, log loss, and AUC
+- `residual_diagnostics.png` - a qq-plot, residual v. fitted plot, and a residuals histogram to validate model performance
 - `smooth_terms.png` - showing the partial effect of each non-linear term in the model
 - `venue_advantage_zoom.png` - shows the most impactful venues and their confidence intervals
 - `venue_count.png` - a bar chart that shows the number of test matches hosted at each venue in the dataset
@@ -78,7 +80,7 @@ Consists of datasets collected from the rugbypy database
 ├── eda.ipynb                   
 ├── analysis.ipynb              
 ├── requirements.txt
-|-- eden_park_writeup.pdf            
+|-- eden_park_writeup.pdf ## contains paper           
 └── README.md
 
 
