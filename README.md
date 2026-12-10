@@ -77,8 +77,10 @@ Consists of datasets collected from the rugbypy database
 ├── player_data.ipynb           
 ├── eda.ipynb                   
 ├── analysis.ipynb              
-├── requirements.txt            
+├── requirements.txt
+|-- eden_park_writeup.pdf            
 └── README.md
+
 
 ```
 
